@@ -1,0 +1,334 @@
+{
+  "shots": [
+    {
+      "callsign": "DUSTER-7",
+      "score": 32500,
+      "missionsFlown": 2,
+      "fieldsSprayed": 2,
+      "haSprayed": 5.5,
+      "stars": 6,
+      "flight": "5:3"
+    },
+    {
+      "callsign": "DUSTER-7",
+      "score": 32500,
+      "missionsFlown": 2,
+      "fieldsSprayed": 2,
+      "haSprayed": 5.5,
+      "stars": 6,
+      "flight": "5:1"
+    },
+    {
+      "callsign": "DUSTER-7",
+      "score": 32500,
+      "missionsFlown": 2,
+      "fieldsSprayed": 2,
+      "haSprayed": 5.5,
+      "stars": 6,
+      "flight": "5:2"
+    },
+    {
+      "callsign": "DUSTER-7",
+      "score": 32500,
+      "missionsFlown": 2,
+      "fieldsSprayed": 2,
+      "haSprayed": 5.5,
+      "stars": 6,
+      "flight": "5:3"
+    }
+  ],
+  "checks": {
+    "boot: game object + first frames rendered": {
+      "pass": true,
+      "detail": "frames=28"
+    },
+    "boot: title screen visible": {
+      "pass": true,
+      "detail": ""
+    },
+    "boot: 5 fields listed on the flight plan": {
+      "pass": true,
+      "detail": ""
+    },
+    "boot: 3 pilot slots on title": {
+      "pass": true,
+      "detail": ""
+    },
+    "boot: turnaround refit row present": {
+      "pass": true,
+      "detail": ""
+    },
+    "boot: base card names Golden Acres Strip RWY 09/27": {
+      "pass": true,
+      "detail": ""
+    },
+    "boot: count banner reads 5 fields · 12.4 ha · 15 stars": {
+      "pass": true,
+      "detail": ""
+    },
+    "play: takeoff for real (airborne, climbing)": {
+      "pass": true,
+      "detail": "y=88 spd=24.0"
+    },
+    "play: field A sprayed for real (coverage 100%, 3 passes)": {
+      "pass": true,
+      "detail": "cov=100 passes=3 score=13500"
+    },
+    "play: field A complete scores 13500 (3x2500 + 6000)": {
+      "pass": true,
+      "detail": "score=13500"
+    },
+    "play: tank burned by spraying (not 100%)": {
+      "pass": true,
+      "detail": "tank=46"
+    },
+    "play: radio log reports the passes (MARTHA)": {
+      "pass": true,
+      "detail": ""
+    },
+    "play: strip landing for real (on the ground on RWY 09/27)": {
+      "pass": true,
+      "detail": "x=-108 z=298 score=17500"
+    },
+    "play: soft landing scores +4000 (total 17500)": {
+      "pass": true,
+      "detail": "score=17500 sink=0.7001109421249666"
+    },
+    "play: tank refilled for real at the strip (100%)": {
+      "pass": true,
+      "detail": "tank=100 refills=1"
+    },
+    "play: wind decision visible on FIELD B (2nd decision)": {
+      "pass": true,
+      "detail": "WIND SHIFTING — PRESS 1 ABORT THE PASS · 2 FLY THE CROSSWIND"
+    },
+    "play: wind decision answers on the real input path (Digit2 = CROSSWIND)": {
+      "pass": true,
+      "detail": "CROSSWIND"
+    },
+    "play: field B sprayed for real (coverage 100%, 2 passes)": {
+      "pass": true,
+      "detail": "cov=100 passes=2 score=28500"
+    },
+    "play: field B complete scores 28500 (17500 + 11000)": {
+      "pass": true,
+      "detail": "score=28500"
+    },
+    "play: second strip landing scores +4000 (total 32500)": {
+      "pass": true,
+      "detail": "score=32500"
+    },
+    "play: 2 fields sprayed, 5.5 ha, coverage 44%": {
+      "pass": true,
+      "detail": "fields=2 ha=5.5"
+    },
+    "legibility: refill shot": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "refill: turnaround box visible (pick 1 of 3, rain-minutes cost)": {
+      "pass": true,
+      "detail": "TURNAROUND — PICK 1 OF 3 · RAIN 10:401 REFILL TANK · −1 MIN2 CLEAR CLOGGED NOZZLE · −2 MIN3 REFIT — BIGGER TANK · −3 MINTANK 100% · NOZZLE 27% CLOGGED · WING 85%"
+    },
+    "refill: tank full on the HUD (100%)": {
+      "pass": true,
+      "detail": "100%"
+    },
+    "refill: field map drawn (river blue + 5 fields)": {
+      "pass": true,
+      "detail": ""
+    },
+    "refill: radio log has the named farm voice (MARTHA)": {
+      "pass": true,
+      "detail": ""
+    },
+    "refill: no radio line truncates (scrollWidth fits)": {
+      "pass": true,
+      "detail": "DUSTER-7 FLYING THE CROSSWIND, MARTHA 400/400 | MARTHA · FARM RADIO ROGER — CRAB RIGHT, HOLD 30 FT 400/400 | MARTHA · FARM RADIO GREASED IT +4000 — TANK AT THE PUMP 400/400 | MARTHA · FARM RADIO TANK FULL, SEVEN — SHE IS READY 400/400"
+    },
+    "refill: coaching banner tells the pilot what to do": {
+      "pass": true,
+      "detail": "ON THE STRIP — THROTTLE UP TO TAKE OFF"
+    },
+    "refill: spray-check panel live with targets": {
+      "pass": true,
+      "detail": "SPRAY CHECKALT 7 FT ✗ TARGET 30 FTSPEED 0 KT ✗ TARGET 50 KTCOVERAGE 100% 2/2 PASSESWIND 11 KT FROM THE WEST"
+    },
+    "refill: earned score on the HUD (32500, matches the record)": {
+      "pass": true,
+      "detail": "score=32500"
+    },
+    "legibility: proof screen": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "proof: 6 honest debrief cells shown": {
+      "pass": true,
+      "detail": ""
+    },
+    "proof: total score cell shows the session score": {
+      "pass": true,
+      "detail": ""
+    },
+    "proof: spray accuracy + fields/ha shown": {
+      "pass": true,
+      "detail": ""
+    },
+    "proof: session medal + rank + BEST score shown (real values)": {
+      "pass": true,
+      "detail": ""
+    },
+    "proof: rank letter computed from the session": {
+      "pass": true,
+      "detail": ""
+    },
+    "proof: debrief headline names the completed field": {
+      "pass": true,
+      "detail": "FIELD COMPLETE — FIELD B · CORN · 2 PASSES · 100% ACCURACY · 3★ OF 3 · 2.3 HA SPRAYED"
+    },
+    "proof: incident line from the record (refills + gust)": {
+      "pass": true,
+      "detail": ""
+    },
+    "polish: flight recorder chart drawn from the real time-series": {
+      "pass": true,
+      "detail": ""
+    },
+    "polish: landing plan shows 4 measured numbers": {
+      "pass": true,
+      "detail": "LANDING PLAN — MEASURED AT TOUCHDOWNSINK0.7 M/SSOFT ≤ 3.0 M/SSPEED26 KTAT TOUCHDOWNOFF CENTRELINE0.7 MFROM CENTRELINESPRAY ERROR0%SPRAY OFF THE CROP"
+    },
+    "proof: all 5 fields show a score/medal state": {
+      "pass": true,
+      "detail": ""
+    },
+    "proof: pilot-log progress line in the debrief note": {
+      "pass": true,
+      "detail": ""
+    },
+    "proof: persistent top + bottom bars visible": {
+      "pass": true,
+      "detail": ""
+    },
+    "cover: field C ahead in frame": {
+      "pass": true,
+      "detail": "{\"x\":462,\"y\":528,\"visible\":true}"
+    },
+    "cover: earned score on the HUD (32500, matches the record)": {
+      "pass": true,
+      "detail": "score=32500"
+    },
+    "cover: score box does not overlap the rain box (no clipped 32,500)": {
+      "pass": true,
+      "detail": "hud-score L776 R1040 | hud-storm L1070 R1268"
+    },
+    "cover: fields progress on the HUD (2/5 · 5.5 HA)": {
+      "pass": true,
+      "detail": "FIELDS 2 / 5 · 5.5 HA · COVERAGE 44%"
+    },
+    "cover: rain timer on the HUD (counts down from 12:00)": {
+      "pass": true,
+      "detail": "09:29"
+    },
+    "cover: HUD shows altitude + speed + heading + engine RPM": {
+      "pass": true,
+      "detail": ""
+    },
+    "cover: objective shows live distance to the next target": {
+      "pass": true,
+      "detail": "FIELD C · ORCHARD — 2 passes left · 46 m ↑ AHEAD — spray low, 4–30 m"
+    },
+    "cover: radio log has the named farm voice (MARTHA)": {
+      "pass": true,
+      "detail": ""
+    },
+    "cover: spray checklist visible with steps ticked": {
+      "pass": true,
+      "detail": ""
+    },
+    "cover: spray state on the HUD (SPRAYING)": {
+      "pass": true,
+      "detail": ""
+    },
+    "cover: tank-low decision banner visible (1 RTB / 2 FINISH)": {
+      "pass": true,
+      "detail": "TANK LOW — PRESS 1 RTB TO REFILL · 2 FINISH THE FIELD"
+    },
+    "cover: tank gauge reads low (<= 12%)": {
+      "pass": true,
+      "detail": "tank=10.199999999999996"
+    },
+    "cover: spray-check panel reads a live pass (✓)": {
+      "pass": true,
+      "detail": "SPRAY CHECKALT 37 FT ✓ TARGET 30 FTSPEED 41 KT ✓ TARGET 50 KTCOVERAGE 3% 0/2 PASSESWIND 7 KT FROM THE WEST"
+    },
+    "cover: cockpit panel lit (8 gauges drawn)": {
+      "pass": true,
+      "detail": ""
+    },
+    "legibility: cover (no overflow / overlap / out-of-frame)": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "legibility: title screen": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "title: 5 fields with different goals listed": {
+      "pass": true,
+      "detail": ""
+    },
+    "title: field 1 shows its earned score": {
+      "pass": true,
+      "detail": ""
+    },
+    "title: turnaround refit row visible (live points)": {
+      "pass": true,
+      "detail": ""
+    },
+    "title: persistent top + bottom bars visible": {
+      "pass": true,
+      "detail": ""
+    },
+    "title: top bar shows the session score": {
+      "pass": true,
+      "detail": ""
+    },
+    "polish: count banner in the largest numerals (5 · 12.4 · 15)": {
+      "pass": true,
+      "detail": "5 FIELDS·12.4 HA·15 STARS"
+    },
+    "consistency: proof vs title record identical": {
+      "pass": true,
+      "detail": "[{\"callsign\":\"DUSTER-7\",\"score\":32500,\"missionsFlown\":2,\"fieldsSprayed\":2,\"haSprayed\":5.5,\"stars\":6,\"flight\":\"5:2\"},{\"callsign\":\"DUSTER-7\",\"score\":32500,\"missionsFlown\":2,\"fieldsSprayed\":2,\"haSprayed\":5.5,\"stars\":6,\"flight\":\"5:3\"}]"
+    },
+    "zero console errors": {
+      "pass": true,
+      "detail": ""
+    },
+    "zero failed network requests": {
+      "pass": true,
+      "detail": ""
+    },
+    "file: 01-cover.jpg exists (198 KB, ≤256 KiB)": {
+      "pass": true,
+      "detail": "203159 bytes"
+    },
+    "file: 02-refill.jpg exists (167 KB, ≤256 KiB)": {
+      "pass": true,
+      "detail": "170995 bytes"
+    },
+    "file: 03-proof.jpg exists (185 KB, ≤256 KiB)": {
+      "pass": true,
+      "detail": "189949 bytes"
+    },
+    "file: 04-title.jpg exists (178 KB, ≤256 KiB)": {
+      "pass": true,
+      "detail": "182503 bytes"
+    },
+    "contact sheet built": {
+      "pass": true,
+      "detail": ""
+    }
+  }
+}
