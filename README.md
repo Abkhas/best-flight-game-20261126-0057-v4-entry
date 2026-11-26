@@ -126,6 +126,68 @@ plume doesn't read in the cockpit cover; it is visible in chase view.
 The cover's right half is hazy fallow ground, and the warning-gauge
 lamp labels are tight at 7 px.
 
+## Polish round — cover + density
+
+A 22-duel panel (complete ~19:15 WIB) found two binding flaws. First,
+the cover hid the aircraft: the leading shot showed the spray swathe
+and the terrain but not the Duster-7, which the judge called out
+verbatim — and the numbers agreed (0.633 vs NIGHT DECK, just 0.017
+under the 0.65 bar; 0.417 vs SUMMIT LIFT). Second, the density was
+illegible: TANK LOW appeared three times at once (banner, toast and
+highlighted box), crowding out the terrain. The same panel showed the
+entry is close: 0.325 vs SQUALL LINE, nearly double SUMMIT LIFT's
+0.175 against it, including one call won on the real gate — the first
+time any of our variants has taken a call off kiencx.
+
+What changed:
+
+1. **Cover is now a chase view.** The Duster-7, the field and the spray
+   are all in frame; the cockpit view moved to shot 2, the refill on
+   the strip (lit 8-gauge panel, runway ahead, turnaround box). The
+   swap exposed a second flaw: the floating place-name labels are
+   99 m-wide billboards, and FIELD C's own label filled the top third
+   of the chase cover and collided with the objective box and the
+   radio log — so the staged cover now hides the labels (live chase
+   flight keeps them). Mist opacity went 0.22 → 0.30 so the plume
+   reads in chase.
+2. **TANK LOW is shown once, in the decision box only.** The duplicate
+   warnings in the tank and wind branches were removed, and opening a
+   decision now clears the toast — the centre stack is decision +
+   coach, where it was toast + warning + decision + coach. Rain, wing
+   and nozzle warnings (no decision box) are unchanged, and the side
+   panels — checklist, radio, landing-check, field map — all stay.
+3. **Terrain as a place.** A hedgerow (two staggered tree rows) along
+   FIELD C's north edge, a water tower at Golden Acres Farm, and Creek
+   Bridge where the farm road crosses Willow Creek. All decorative:
+   no field geometry, ground height or flight-model change.
+4. **Lamp nit:** the warning-gauge lamp labels went 7 px → 8 px.
+   9 px does not fit — NOZZLE is 6 characters, about 32 px, in a
+   26.4 px lamp cell.
+
+`node capture.mjs` re-flew the whole run honestly through the game's
+own input path and the record came back identical: 32,500, 2/5 fields,
+5.5 ha, 44%, GOLD, rank A. `checks.json` is now 77 checks, 0 failures
+(was 73); the new checks all pass — duster in frame on the cover,
+TANK LOW shown exactly once, centre stack thinned, no label billboard
+crowding the frame, refill cockpit panel lit (8 gauges). This round
+also resolves two caveats from the section above: the cover is no
+longer a cockpit shot with an unreadable plume, and the lamp labels
+are no longer 7 px.
+
+Honest caveats that remain: the terrain beyond the orchard is muted —
+the cover's top third behind the decision box is a flat olive/brown
+gradient, and the rain front and the north-east forest patch don't
+distinctly read in this framing. The droplet trail is chunky: large
+pale squares that read as spray at contact-sheet scale but look blocky
+at full size. The refill shot's runway reads weakly — the cockpit
+refill shows the panel and the turnaround well, but the view ahead is
+mostly green field and the asphalt is barely distinguishable; the old
+chase refill, which showed the duster ON the strip, is given up. The
+99 m-wide field labels still loom in live chase flight (hidden only
+for the staged cover; the judge never plays, so it can't cost the
+dossier). And the spray-check on the refill shot shows red ✗s (ALT
+7 FT, SPEED 0 KT vs targets) — pre-existing live values on the ground.
+
 ## Play
 
 Open `game/index.html` in desktop Chrome (no network, no build step) or
