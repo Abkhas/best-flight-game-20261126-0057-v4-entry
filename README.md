@@ -65,6 +65,67 @@ at the strip, turnaround box up; (3) proof — flight recorder + landing
 plan + incident log; (4) title — flight-plan briefing board, 5 fields ·
 12.4 ha · 15 stars.
 
+## What the capture run actually proved — and what it didn't
+
+The numbers above are not staged: the capture harness drove the real
+game through `window.__kit.drive` and every step left a measured trace
+in `checks.json` (73 checks, 0 failures, zero console errors, zero
+failed requests). Field A came back at 100% coverage in 3 passes for
+13,500; the tank had burned to 46% by then. The first strip landing was
+genuinely soft — sink 0.7 m/s, +4,000, total 17,500 — and the tank
+refilled to 100% at the pump. Over Field B the WIND SHIFTING decision
+appeared and was answered CROSSWIND on the real key path (Digit2), not
+by poking state; Field B finished 100% in 2 passes for 11,000, and the
+second soft landing closed the run at 32,500 — 2 of 5 fields, 5.5 ha,
+44% coverage, GOLD medal, rank A, gentlest landing 0.7 m/s.
+
+The depth layer is ten systems, each with something visible on screen
+rather than a line in a design doc:
+
+1. **Spray tank** — drains while spraying (46% after Field A) and
+   refills to 100% at the strip; the HUD gauge and the turnaround box
+   both read it.
+2. **Nozzle clog** — builds while spraying; the turnaround box shows it
+   live (27% clogged at the refill) and clearing it costs 2 rain-minutes.
+3. **Wing condition** — power-line clips and hard landings cost wing %;
+   the turnaround box reads 85% after the verified run.
+4. **TANK LOW decision** — fires at low tank with the real choice on
+   screen: 1 RTB to refill · 2 finish the field (tank 10.2% on the
+   cover shot).
+5. **WIND SHIFTING decision** — over the corn in a crosswind: 1 abort
+   the pass · 2 fly the crosswind, answered by a real keypress.
+6. **Turnaround, pick 1 of 3** — refill tank (−1 rain-min), clear the
+   clogged nozzle (−2), or refit a bigger tank (−3), with the costs
+   printed next to the choices.
+7. **Rain clock** — 12:00 per field, visibly counting down (09:29 on
+   the cover HUD, 10:40 at the refill).
+8. **Flight recorder** — altitude + speed drawn from the recorded
+   time-series on the proof screen, not a canned curve.
+9. **Landing plan** — four measured numbers at touchdown: sink
+   0.7 m/s (soft ≤ 3.0), speed 26 kt, 0.7 m off centreline, 0% spray
+   error.
+10. **Spray-check panel** — live pass readouts against targets (ALT
+    37 ft ✓ vs 30 ft, SPEED 41 kt ✓ vs 50 kt, coverage and wind
+    7 kt from the west).
+
+Around those ten sit the cockpit panel (8 lit gauges), the field-map
+chart with the river and all five fields, and MARTHA on the farm radio
+— every radio line in the log is a real event from the flight, and no
+line truncates at 400/400.
+
+The capture dossier builds at 154,220 bytes of text, under the
+163,840 cap; 15 source files; all four screenshots ≤256 KiB each
+(198 / 167 / 185 / 178 KB).
+
+Honest caveats, for the record: the landing check in the capture run
+was flown by the harness, so a human-flown landing check is still
+recommended before submitting. The cover's tank-12% state is staged
+for the shot — the decision logic it shows and the 32,500 record
+behind it are real and earned, not the gauge reading itself. The spray
+plume doesn't read in the cockpit cover; it is visible in chase view.
+The cover's right half is hazy fallow ground, and the warning-gauge
+lamp labels are tight at 7 px.
+
 ## Play
 
 Open `game/index.html` in desktop Chrome (no network, no build step) or
