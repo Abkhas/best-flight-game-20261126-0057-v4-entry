@@ -1,7 +1,7 @@
 // camera.js — three cameras, one pilot. Chase is the default: the whole
-// duster against the patchwork fields. Cockpit rides the nose with the lit
-// panel — the cover view. Spray-cam looks straight DOWN at the field — the
-// view that proves the spray line.
+// duster against the patchwork fields — the cover view. Cockpit rides the nose
+// with the lit panel — the refill view. Spray-cam looks straight DOWN at the
+// field — the view that proves the spray line.
 
 import * as THREE from 'three';
 

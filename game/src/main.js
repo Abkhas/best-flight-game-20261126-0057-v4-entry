@@ -381,25 +381,29 @@ window.__kit = {
     camMode = 'chase'; camIndex = 0; applyCamVisibility();
     setMessage('FIELD A · WHEAT — FLY TO THE GOLD FIELD', 6);
   },
-  // Shot 2 — refill at the strip: chase view, duster stopped on RWY 09/27,
+  // Shot 2 — refill at the strip: cockpit view, duster stopped on RWY 09/27,
   // tank refilling, turnaround box up. The record is the real one earned in
   // the flight; only the camera is staged. The plane is moved to the strip
-  // centre, heading east down RWY 09, so the chase camera frames it with
-  // the runway, the village and the windmill in view (wherever it actually
-  // stopped after the rollout, the framing is poor).
+  // centre, heading east down RWY 09, so the cockpit frames the lit panel
+  // with the runway, the village and the windmill ahead (wherever it actually
+  // stopped after the rollout, the framing is poor). The chase view of the
+  // duster on the strip is given up for it — the cover now carries the
+  // external duster view.
   stageRefill() {
     flight.x = 0; flight.z = 300; flight.y = 52 + 2;
     flight.heading = Math.PI / 2; flight.speed = 0; flight.throttle = 0;
     flight.onGround = true; flight.vx = 0; flight.vz = 0; flight.vy = 0;
     flight.bank = 0; flight.pitch = 0;
-    camMode = 'chase'; camIndex = 0; applyCamVisibility();
+    camMode = 'cockpit'; camIndex = 1; applyCamVisibility();
     setMessage('TANK REFILLING — TURNAROUND: PICK 1 OF 3', 6);
   },
-  // Shot 1 — cover: cockpit view, low over FIELD C spraying, tank at 12%
+  // Shot 1 — cover: chase view, low over FIELD C spraying, tank at 12%
   // with the TANK LOW decision up. The record is the real one earned in the
   // flight (fields 1–2 sprayed, landings scored); only the camera, the
   // position and the tank level are staged (same pattern as NIGHT DECK's
-  // stageCover) — the decision logic itself is real, not staged.
+  // stageCover) — the decision logic itself is real, not staged. Chase (not
+  // cockpit) so the DUSTER-7 itself is in frame with the field ahead and
+  // the spray — the canonical flight-game view.
   stageCover() {
     beginMission(3, false);
     const f = MISSIONS[2].field;
@@ -412,7 +416,15 @@ window.__kit = {
     flight.fuel = 68;
     mission.rainLeft = 570; // 09:30 on the rain clock
     spray.on = true;
-    camMode = 'cockpit'; camIndex = 1; applyCamVisibility();
+    camMode = 'chase'; camIndex = 0; applyCamVisibility();
+    // The floating place-name labels are 99 m-wide billboards: in chase
+    // from 30 m back, FIELD C's own label fills the top third and collides
+    // with the objective box + radio log. Hide them for the staged cover
+    // only (layoutLabels is not called per-frame, so this persists until
+    // the next camera/screen change; live chase flight keeps its labels).
+    // The place still reads from the terrain, the objective box and the
+    // field map, which name FIELD C / WILLOW CREEK VALLEY.
+    for (const l of world.labels) l.visible = false;
     setMessage('FIELD C · ORCHARD — SPRAY LOW, MIND THE LINES', 6);
   },
   // Shot 3 — proof screen (debrief of the fields just sprayed).

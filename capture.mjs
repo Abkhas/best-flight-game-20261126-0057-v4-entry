@@ -264,7 +264,7 @@ async function main() {
     check('play: second strip landing scores +4000 (total 32500)', st.score === 32500, `score=${st.score}`);
     check('play: 2 fields sprayed, 5.5 ha, coverage 44%', st.fieldsSprayed === 2 && st.haSprayed === 5.5, `fields=${st.fieldsSprayed} ha=${st.haSprayed}`);
 
-    // --- SHOT 2: refill at the strip — chase view, turnaround box up ---
+    // --- SHOT 2: refill at the strip — cockpit view, turnaround box up ---
     await setViewport(1280, 993);
     await evalJs(`window.__kit.stageRefill()`);
     await sleep(900);
@@ -289,6 +289,8 @@ async function main() {
       await evalJs(`document.getElementById('landing-check').textContent.replace(/\\s+/g, ' ')`));
     check('refill: earned score on the HUD (32500, matches the record)', await evalJs(
       `document.getElementById('hud-score-v').textContent.replace(/,/g,'') === String(window.__game.save.score) && window.__game.save.score === 32500`), `score=${snap1.score}`);
+    check('refill: cockpit panel lit (8 gauges drawn)', await evalJs(
+      `['g-att','g-rpm','g-spd','g-alt','g-vs','g-hdg','g-fuel','g-warn'].every(id => { const c = document.getElementById(id); const g = c.getContext('2d'); const d = g.getImageData(0,0,c.width,c.height).data; let lit = 0; for (let i = 0; i < d.length; i += 400) if (d[i]+d[i+1]+d[i+2] > 60) lit++; return lit > 20; })`));
 
     // --- SHOT 3: proof screen ---
     await evalJs(`window.__kit.stageProof()`);
@@ -322,7 +324,7 @@ async function main() {
     check('proof: persistent top + bottom bars visible', await evalJs(
       `getComputedStyle(document.getElementById('pbar-top')).display === 'flex' && getComputedStyle(document.getElementById('pbar-bottom')).display === 'flex'`));
 
-    // --- SHOT 1: cover — cockpit view, low over FIELD C spraying, tank 12% ---
+    // --- SHOT 1: cover — chase view, low over FIELD C spraying, tank 12% ---
     await evalJs(`window.__kit.stageCover()`);
     await sleep(900);
     const fieldPos = await evalJs(`window.__kit.inFrame(420, 55, -360)`);
@@ -347,11 +349,21 @@ async function main() {
       `document.getElementById('hud-decision').style.display === 'block' && document.getElementById('hud-decision').textContent.includes('TANK LOW') && document.getElementById('hud-decision').textContent.includes('RTB')`),
       await evalJs(`document.getElementById('hud-decision').textContent`));
     check('cover: tank gauge reads low (<= 12%)', await evalJs(`window.__game.flight.tank <= 12`), `tank=${await evalJs('window.__game.flight.tank')}`);
+    check('cover: duster in frame in the leading shot (chase cam)', await evalJs(
+      `window.__game.camMode === 'chase' && window.__kit.inFrame(window.__game.flight.x, window.__game.flight.y, window.__game.flight.z).visible`),
+      await evalJs(`'cam=' + window.__game.camMode + ' ' + JSON.stringify(window.__kit.inFrame(window.__game.flight.x, window.__game.flight.y, window.__game.flight.z))`));
+    check('cover: no floating label billboard crowding the frame', await evalJs(
+      `window.__game.world.labels.every(l => !l.visible)`),
+      await evalJs(`window.__game.world.labels.filter(l => l.visible).length + ' labels visible'`));
+    check('cover: TANK LOW shown exactly once (decision box only)', await evalJs(
+      `document.getElementById('hud-decision').textContent.includes('TANK LOW') && !document.getElementById('hud-warn').textContent.includes('TANK LOW') && !document.getElementById('hud-msg').textContent.includes('TANK LOW')`),
+      await evalJs(`'warn=[' + document.getElementById('hud-warn').textContent + '] msg=[' + document.getElementById('hud-msg').textContent + ']'`));
+    check('cover: center stack thinned (no toast under a decision)', await evalJs(
+      `document.getElementById('hud-decision').style.display === 'block' && document.getElementById('hud-msg').textContent === ''`),
+      await evalJs(`'msg=[' + document.getElementById('hud-msg').textContent + ']'`));
     check('cover: spray-check panel reads a live pass (✓)', await evalJs(
       `document.getElementById('landing-check').textContent.includes('SPRAY CHECK') && document.getElementById('landing-check').textContent.includes('✓')`),
       await evalJs(`document.getElementById('landing-check').textContent.replace(/\\s+/g, ' ')`));
-    check('cover: cockpit panel lit (8 gauges drawn)', await evalJs(
-      `['g-att','g-rpm','g-spd','g-alt','g-vs','g-hdg','g-fuel','g-warn'].every(id => { const c = document.getElementById(id); const g = c.getContext('2d'); const d = g.getImageData(0,0,c.width,c.height).data; let lit = 0; for (let i = 0; i < d.length; i += 400) if (d[i]+d[i+1]+d[i+2] > 60) lit++; return lit > 20; })`));
     check('legibility: cover (no overflow / overlap / out-of-frame)', (await legibility()).length === 0, JSON.stringify(await legibility()));
 
     // --- SHOT 4: title screen ---

@@ -435,6 +435,44 @@ export function buildWorld(scene) {
     plantTree(700 + Math.cos(a) * r, -700 + Math.sin(a) * r, 1.2 + hash(i, 47) * 0.9);
   }
 
+  // --- polish (r3): the valley reads more as a place — a hedgerow along
+  // FIELD C's north edge (in the cover's sightline), a water tower at the
+  // farm, and the bridge where the farm road crosses Willow Creek. All
+  // decorative: no field geometry, no groundHeight change, no flight model.
+  for (let x = 345; x <= 495; x += 15) plantTree(x, -428, 0.8 + hash(x, 5) * 0.3);
+  for (let x = 352; x <= 488; x += 22) plantTree(x, -440, 0.7 + hash(x, 9) * 0.3);
+  const towerG = new THREE.Group();
+  towerG.position.set(-118, groundHeight(-118, 118), 118);
+  const legMat = new THREE.MeshPhongMaterial({ color: 0x5a4a3a });
+  for (const [lx, lz] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 16, 6), legMat);
+    leg.position.set(lx, 8, lz); towerG.add(leg);
+  }
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 9, 12),
+    new THREE.MeshPhongMaterial({ color: 0x9aa4ac, shininess: 40 }));
+  tank.position.y = 20; towerG.add(tank);
+  const tankRoof = new THREE.Mesh(new THREE.ConeGeometry(5.4, 3, 12),
+    new THREE.MeshPhongMaterial({ color: 0x6a3a2a }));
+  tankRoof.position.y = 26; towerG.add(tankRoof);
+  scene.add(towerG);
+  const towerLabel = makeLabel('WATER TOWER', 0.7);
+  towerLabel.position.set(-118, groundHeight(-118, 118) + 34, 118);
+  scene.add(towerLabel);
+  // Creek bridge: the farm road (z ≈ 454) crosses Willow Creek (x ≈ -522).
+  const bridgeG = new THREE.Group();
+  bridgeG.position.set(-522, groundHeight(-522, 454), 454);
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(38, 1.2, 10),
+    new THREE.MeshPhongMaterial({ color: 0x6a4a2e }));
+  deck.position.y = 1.6; bridgeG.add(deck);
+  for (const [px, pz] of [[-16, -4.5], [16, -4.5], [-16, 4.5], [16, 4.5]]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 4, 6), legMat);
+    post.position.set(px, 1, pz); bridgeG.add(post);
+  }
+  scene.add(bridgeG);
+  const bridgeLabel = makeLabel('CREEK BRIDGE', 0.7);
+  bridgeLabel.position.set(-522, groundHeight(-522, 454) + 16, 454);
+  scene.add(bridgeLabel);
+
   // --- golden-hour clouds: warm-lit billboards drifting overhead ---
   const cloudMat = new THREE.MeshBasicMaterial({
     color: 0xe8b078, transparent: true, opacity: 0.5, depthWrite: false, fog: false,

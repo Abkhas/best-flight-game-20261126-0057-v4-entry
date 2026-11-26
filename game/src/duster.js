@@ -181,7 +181,7 @@ export function animateDuster(d, s, spraying, gust, dt, t) {
   const u = d.userData;
   u.prop.rotation.z += (4 + s.rpm * 0.35) * dt * 4;
   u.mist.visible = spraying && !s.onGround;
-  if (u.mist.visible) u.mist.material.opacity = 0.22 + Math.sin(t * 7) * 0.06;
+  if (u.mist.visible) u.mist.material.opacity = 0.30 + Math.sin(t * 7) * 0.06;
   const attr = u.trail.geometry.attributes.position;
   if (spraying && !s.onGround) {
     u.trail.visible = true;

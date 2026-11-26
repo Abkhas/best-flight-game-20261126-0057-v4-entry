@@ -166,6 +166,13 @@ export function showDecision(on, text, kind = null) {
   const el = document.getElementById('hud-decision');
   if (text) el.innerHTML = text;
   el.style.display = on ? 'block' : 'none';
+  // A decision banner IS the message: clear the toast while it is up, so
+  // the centre stack thins from toast + warning + decision + coach to just
+  // decision + coach and the terrain stays visible behind it.
+  if (on) {
+    document.getElementById('hud-msg').textContent = '';
+    msgTimer = 0;
+  }
 }
 export function decisionVisible() { return decisionShown; }
 export function getDecisionKind() { return decisionKind; }
@@ -285,16 +292,17 @@ export function updateHUD(s, mission, targetLine, dt, mState, camMode, spray) {
   // banner shows at a time, and a choice once made never re-appears.
   if (s.crashed) setWarning('');
   else if (mState.id === 2 && !mState.windWarned && !record.windDecision && !s.onGround) {
-    setWarning('WIND SHIFTING OVER THE CORN — CHOOSE');
+    // No setWarning here: the decision box IS the WIND SHIFTING message —
+    // showing it twice (banner + box) crowds the centre stack.
     showDecision(true, 'WIND SHIFTING — PRESS <b>1</b> ABORT THE PASS · <b>2</b> FLY THE CROSSWIND', 'wind');
   } else if (mState.rainLeft <= 60) setWarning('RAIN CLOSING IN — ' + fmtStorm(mState.rainLeft) + ' LEFT');
   else if (s.tank <= 12 && !s.onGround) {
-    setWarning('TANK LOW — PRESS 1 TO RTB · 2 TO FINISH THE FIELD');
+    // No setWarning here either: the decision box IS the TANK LOW message.
     if (!record.tankDecision) showDecision(true, 'TANK LOW — PRESS <b>1</b> RTB TO REFILL · <b>2</b> FINISH THE FIELD', 'tank');
   }
   else if (s.wing <= 60) setWarning('WING DAMAGED — FLY HER GENTLE');
   else if (s.nozzle >= 60) setWarning('NOZZLE CLOGGED ' + Math.round(s.nozzle) + '% — CLEAR IT AT THE STRIP');
-  else if (warnText && s.tank > 12 && mState.rainLeft > 60) { setWarning(''); showDecision(false); }
+  else if (warnText || decisionShown) { setWarning(''); if (s.tank > 12 && mState.rainLeft > 60) showDecision(false); }
 }
 
 export function showHUD(on) {

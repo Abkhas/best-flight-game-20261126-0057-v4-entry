@@ -233,7 +233,10 @@ export function drawWarn(canvas, state, spray, mission) {
     g.beginPath(); g.arc(cx, cy, 7, 0, Math.PI * 2); g.fill();
     g.strokeStyle = lit ? '#eaf6ff' : '#2a3c58'; g.lineWidth = 2; g.stroke();
     g.fillStyle = lit ? '#eaf6ff' : '#5a7089';
-    g.font = 'bold 7px Consolas, monospace'; g.textAlign = 'center';
+    // 8px is the widest that fits without overlap: at 9px the 6-letter
+    // NOZZLE (≈32px) overruns its 26.4px lamp cell; at 8px the labels'
+    // edges just meet. (Was 7px — the labels read cramped.)
+    g.font = 'bold 8px Consolas, monospace'; g.textAlign = 'center';
     const words = label.split(' ');
     words.forEach((w, j) => g.fillText(w, cx, 76 + j * 9));
   });
